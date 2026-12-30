@@ -51,6 +51,16 @@ A project-owned `.project-check.json` mapping reviewed verification checks to ar
 categories, timeouts, and required coverage. The packaged project-check runner discovers candidates
 without execution and runs explicit manifests to produce commit-specific evidence outside source control.
 
+## Verification scope
+
+A named subset of reviewed checks in a schemaVersion 2 manifest (`changed`, `task`, or `full`).
+The full scope retains the manifest's required verification.
+
+## Changed files
+
+Project-relative Git paths with staged or unstaged changes, plus untracked paths. Verification
+commands read the working tree when they run.
+
 ## Skill overlay
 
 Owned guidance appended to a pinned upstream skill through a declared, reproducible transformation.

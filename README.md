@@ -217,6 +217,11 @@ redacted output, and missing checks. Focused `--check ID` runs can be partial. D
 verification pass. Commands run with your permissions; the runner is not a sandbox. See the
 [manifest and evidence reference](plugins/toolkit-workflows/skills/project-check/references/manifest.md).
 
+Projects can opt into `changed`, `task`, and `full` scopes with a schemaVersion 2 manifest.
+To use a declared scope, pass `--run --scope changed`, `--run --scope task`, or
+`--run --scope full` to the runner. The `changed` scope can target staged, unstaged, and untracked
+paths, including pre-existing edits. SchemaVersion 1 remains supported by `--run`.
+
 Security CI separately runs CodeQL for Python, JavaScript and Actions, dependency review on PRs,
 and a history secret scan. Scanner completion does not establish application security; inspect
 findings and inventory coverage. Remote MCP package-runner references need separate dependency
