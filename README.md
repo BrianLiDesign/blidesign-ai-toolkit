@@ -157,6 +157,7 @@ The upstream package runs through npm; its source is not vendored into this repo
 
 The development and full profiles include these owned workflows:
 
+- `software-factory`: explicitly invoked issue-to-release workflow with a resumable handoff.
 - `orchestrate`: bounded native subagents for research, review, and isolated implementation,
   with structured handoffs and verified integration.
 - `pr-closeout`: review remediation, CI, metadata, authorized merge, and post-merge verification.
@@ -189,6 +190,11 @@ duplicate discovery. Back up personal customizations before replacing it with th
 The new workflows are maintained separately from the pinned Matt Pocock collection. Small owned
 additions to its router, TDD, review, and debugging guidance are declared in
 `upstream/mattpocock-overlays.json` and reapplied by the updater without changing the upstream pin.
+
+Ask to "Use software-factory for this issue through review" with the issue link or a local brief.
+Give a later session the same brief or PR to resume. See the
+[manual starter](docs/agents/software-factory.md) and
+[Codex release acceptance results](docs/design/software-factory-workflow.md#codex-release-acceptance).
 
 ### Project verification
 

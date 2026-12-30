@@ -433,6 +433,14 @@ class MarketplaceContractTests(unittest.TestCase):
                 if source.is_file():
                     copied = target / "orchestrate" / source.relative_to(orchestrate_source)
                     self.assertEqual(copied.read_bytes(), source.read_bytes())
+            factory = target / "software-factory"
+            factory_skill = (factory / "SKILL.md").read_text("utf-8")
+            self.assertIn("disable-model-invocation: true", factory_skill)
+            for name in ("handoff.md", "routes.md", "examples.md"):
+                reference = Path("references") / name
+                self.assertIn(reference.as_posix(), factory_skill)
+                source = ROOT / "plugins/toolkit-workflows/skills/software-factory" / reference
+                self.assertEqual((factory / reference).read_bytes(), source.read_bytes())
             self.assertEqual(unrelated.read_text("utf-8"), "host-owned")
             self.assertFalse((target / "browser-diagnostics").exists())
 
@@ -449,6 +457,23 @@ class MarketplaceContractTests(unittest.TestCase):
         self.assertEqual(server["args"], compatibility["mcpServers"]["chrome-devtools"]["args"])
         for path in (ROOT / "profiles").glob("*.json"):
             self.assertNotIn("browser-diagnostics", json.loads(path.read_text("utf-8"))["plugins"])
+
+    def test_skill_sync_rejects_file_target_in_dry_run_and_apply(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            target = Path(directory) / "existing-file"
+            target.write_text("preserve me", encoding="utf-8")
+            command = [
+                sys.executable, str(ROOT / "scripts/sync_skills.py"),
+                "--profile", "development", "--target", str(target),
+            ]
+            for options in ([], ["--dry-run"]):
+                with self.subTest(options=options):
+                    result = subprocess.run(
+                        command + options, capture_output=True, text=True, check=False,
+                    )
+                    self.assertEqual(result.returncode, 1)
+                    self.assertIn("Target exists and is not a directory", result.stderr)
+                    self.assertEqual(target.read_text(encoding="utf-8"), "preserve me")
 
     def test_sync_skills_dry_run_lists_profile_skills(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

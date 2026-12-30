@@ -61,7 +61,7 @@ def iter_skill_dirs(plugin_dirs: list[Path]) -> list[Path]:
 
 def sync_skills(target: Path, skill_dirs: list[Path], *, dry_run: bool) -> int:
     target = target.expanduser().resolve()
-    if not dry_run and target.exists() and not target.is_dir():
+    if target.exists() and not target.is_dir():
         raise NotADirectoryError(f"Target exists and is not a directory: {target}")
     if dry_run:
         print(f"[dry-run] mkdir {target}")
