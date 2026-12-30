@@ -425,8 +425,13 @@ class MarketplaceContractTests(unittest.TestCase):
             unrelated.write_text("host-owned", encoding="utf-8")
             skills = iter_skill_dirs(plugin_paths_for_profile("development"))
             sync_skills(target, skills, dry_run=False)
-            for name in ("pr-closeout", "release-acceptance", "find-docs", "toolkit-smoke-test", "project-check", "security-check", "orchestrate"):
+            for name in ("pr-closeout", "release-acceptance", "find-docs", "toolkit-smoke-test", "project-check", "security-check", "orchestrate", "ui-design"):
                 self.assertTrue((target / name / "SKILL.md").is_file(), name)
+            ui_source = ROOT / "plugins/toolkit-workflows/skills/ui-design"
+            for source in ui_source.rglob("*"):
+                if source.is_file():
+                    copied = target / "ui-design" / source.relative_to(ui_source)
+                    self.assertEqual(copied.read_bytes(), source.read_bytes())
             self.assertTrue((target / "project-check/scripts/project_check.py").is_file())
             orchestrate_source = ROOT / "plugins/toolkit-workflows/skills/orchestrate"
             for source in orchestrate_source.rglob("*"):

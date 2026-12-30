@@ -165,6 +165,8 @@ The development and full profiles include these owned workflows:
 - `find-docs`: current documentation through the Context7 CLI, with source citations.
 - `research-and-recommend`: primary-source research, applicable standards, comparison of viable
   approaches, and a recommendation with tradeoffs and an implementation outline.
+- `ui-design`: portable website and application design, from a brief and visual directions through
+  project-native implementation and browser review. Reuses the prototype skill when available.
 - `toolkit-smoke-test`: installed versions, skill discovery, MCP startup, and harmless tool calls.
 - `project-check`: reviewed project commands, bounded execution, and commit-specific JSON evidence.
 - `security-check`: scanner findings, dependency and secret checks, and changed trust boundaries.
@@ -176,6 +178,11 @@ The development and full profiles include these owned workflows:
 
 For an unfamiliar implementation or open decision, ask: "Use research-and-recommend to investigate
 [question], compare viable approaches against [constraints], and recommend the best fit."
+
+For website or application design, ask "Use ui-design to explore directions for [audience and
+task], implement the chosen direction in this project, and review it at desktop and mobile sizes."
+The workflow follows the existing stack and browser tools. See the
+[UI design pilot](docs/research/ui-design-pilot-2026-12-19.md) for observations and coverage limits.
 
 For independent workstreams, ask: "Use orchestrate to implement these tasks with two workers in
 separate worktrees, integrate their results one at a time, and verify the combined result." Small
