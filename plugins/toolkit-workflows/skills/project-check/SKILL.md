@@ -16,9 +16,12 @@ When edits are authorized, record reviewed commands in the project's `.project-c
 commands directly and record equivalent evidence. Preserve existing authorization; do not add
 confirmation steps for checks already within the task.
 
-Run the bundled script with `--run` against the reviewed manifest. Use `--check ID` for a focused
-slice, then run the appropriate complete gate after implementation. Store `--report` outside the
-project. A focused run may be partial because required checks were not selected.
+Run the bundled script with `--run` against the reviewed manifest. Use declared scopes when
+available. Run `--scope changed` after edits, `--scope task` after a task, and `--scope full` at
+the end of implementation. Use `--run` for the complete manifest when it has no full scope. Read-only work with no file changes skips changed-file
+checks. Use `--check ID` for a focused slice, then run the appropriate complete gate after
+implementation. Store `--report` outside the project. A focused run may be partial because required
+checks were not selected.
 
 Interpret the evidence, not just the runner's exit code. A passed command establishes only that
 command's assertions. Check acceptance requirements against actual behavior, public contracts, and
@@ -29,5 +32,6 @@ detect regressions. Add dependencies only when justified for this project and au
 
 Report the tested commit, dirty state, check outcomes, missing categories, truncation, and remaining
 acceptance gaps. Results from a changed checkout need revalidation against the intended final state.
-An unavailable tool, skipped check, absent manifest, or discovery-only result is not a pass. Review
-redacted output before sharing; automatic redaction cannot recognize every secret or personal datum.
+An unavailable tool, absent manifest, or discovery-only result is not a pass. A changed-file check
+may be skipped when no matching files changed; required tools that fail to start remain failures.
+Review redacted output before sharing; automatic redaction cannot recognize every secret or personal datum.
