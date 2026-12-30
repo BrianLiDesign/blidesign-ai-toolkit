@@ -22,8 +22,9 @@ visual separately; each has one lead specialist.
 
 The specialist owns notation and correctness; the renderer is an implementation choice. A request
 for a Mermaid architecture diagram still belongs to architecture-diagrams. Respect explicit format
-choices and existing project conventions. Simulations, UI wireframes, and general graphic design
-are outside this workflow; use an available relevant skill or explain that boundary.
+choices and existing project conventions. UI website or application design belongs to
+[ui-design](../ui-design/SKILL.md); simulations and general graphic design remain outside this
+workflow. Use another available relevant skill or explain the boundary.
 
 All specialists share [delivery and evidence rules](references/standards.md). Their relative links
 require the toolkit-workflows skill set to be installed together, as profile skill sync does.
